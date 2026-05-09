@@ -1,0 +1,426 @@
+{
+  "style": {
+    "total_questions": 50,
+    "question_types": {
+      "multi_statement": 18,
+      "assertion_reason": 8,
+      "how_many": 10,
+      "single_correct": 7,
+      "match_pairs": 5,
+      "select_correct": 2
+    },
+    "question_starters": {
+      "consider_following": 28,
+      "which_one": 8,
+      "which_of": 7,
+      "with_reference": 5,
+      "in_context": 2
+    },
+    "avg_question_length": 140,
+    "avg_option_length": 45,
+    "source": "Vajiram & Ravi Prelims Test Series 2025 – Economics"
+  },
+  "total": 50,
+  "mcqs": [
+    {
+      "q_num": 1,
+      "q": "If the profits earned by the foreign-owned car factory operating in India are deducted from the Gross Domestic Product (GDP) of India, then which one of the following macroeconomic variables is derived?",
+      "options": ["(a) Net Domestic Product", "(b) Net National Product", "(c) Gross Value Added", "(d) Gross National Product"],
+      "answer": "d",
+      "type": "single_correct",
+      "source": "Vajiram & Ravi Prelims Test Series 2025"
+    },
+    {
+      "q_num": 2,
+      "q": "Consider the following:\n1. Old age pensions\n2. Student scholarships\n3. Unemployment compensation\nWhich of the above are known as 'transfer payments' in India?",
+      "options": ["(a) 1 and 2 only", "(b) 2 and 3 only", "(c) 1 and 3 only", "(d) 1, 2 and 3"],
+      "answer": "d",
+      "type": "how_many",
+      "source": "Vajiram & Ravi Prelims Test Series 2025"
+    },
+    {
+      "q_num": 3,
+      "q": "Consider the following pairs:\nEconomic situation — Description\n1. Meltdown — Breakdown of a national, regional, or territorial economy\n2. Depression — Severe and prolonged situation of declining economic activity\n3. Slow down — Decreased pace of growth of GDP\n4. Recession — Reduced consumer spending and rising unemployment\nHow many of the pairs given above are correctly matched?",
+      "options": ["(a) Only one pair", "(b) Only two pairs", "(c) Only three pairs", "(d) All four pairs"],
+      "answer": "c",
+      "type": "match_pairs",
+      "source": "Vajiram & Ravi Prelims Test Series 2025"
+    },
+    {
+      "q_num": 4,
+      "q": "The government securities market is referred to as the 'Gilt-Edged Market' because:",
+      "options": ["(a) it has a high level of risk and offers high returns", "(b) it is provided with the highest rating by credit agencies", "(c) it deals in securities that are considered safe, with minimal risk of default", "(d) it focuses exclusively on trading in gold and precious metals"],
+      "answer": "c",
+      "type": "single_correct",
+      "source": "Vajiram & Ravi Prelims Test Series 2025"
+    },
+    {
+      "q_num": 5,
+      "q": "With reference to Base Rate in India, consider the following statements:\n1. It is the maximum interest rate charged by the banks on their lending.\n2. It is fixed for each bank by the Monetary Policy Committee (MPC) of the Reserve Bank of India (RBI).\n3. The loans provided to banks' own employees are exempted under it.\nWhich of the statements given above is/are correct?",
+      "options": ["(a) 1 and 2 only", "(b) 2 only", "(c) 2 and 3 only", "(d) 3 only"],
+      "answer": "d",
+      "type": "multi_statement",
+      "source": "Vajiram & Ravi Prelims Test Series 2025"
+    },
+    {
+      "q_num": 6,
+      "q": "Consider the following pairs:\nEconomic Activity — Sector\n1. Dairy farming — Primary\n2. Cloth weaving — Secondary\n3. Restaurants — Tertiary\n4. Research and development — Quaternary\n5. Mining — Quinary\nHow many of the pairs given above are correctly matched?",
+      "options": ["(a) Only two pairs", "(b) Only three pairs", "(c) Only four pairs", "(d) All five pairs"],
+      "answer": "c",
+      "type": "match_pairs",
+      "source": "Vajiram & Ravi Prelims Test Series 2025"
+    },
+    {
+      "q_num": 7,
+      "q": "Consider the following:\n1. Land\n2. Inventory\n3. Computer software\n4. Warehouses\n5. Vehicles\nHow many of the above assets undergo depreciation?",
+      "options": ["(a) Only two", "(b) Only three", "(c) Only four", "(d) All five"],
+      "answer": "c",
+      "type": "how_many",
+      "source": "Vajiram & Ravi Prelims Test Series 2025"
+    },
+    {
+      "q_num": 8,
+      "q": "Consider the following statements:\nStatement–I: Capital Output Ratio (COR) helps to calculate the amount of capital investment required to achieve a target growth rate.\nStatement–II: COR measures the additional amount of capital required to produce one additional product.\nWhich one of the following is correct in respect of the above statements?",
+      "options": ["(a) Both Statement–I and Statement–II are correct and Statement–II explains Statement–I", "(b) Both Statement–I and Statement–II are correct, but Statement–II does not explain Statement–I", "(c) Statement–I is correct, but Statement–II is incorrect", "(d) Statement–I is incorrect, but Statement–II is correct"],
+      "answer": "a",
+      "type": "assertion_reason",
+      "source": "Vajiram & Ravi Prelims Test Series 2025"
+    },
+    {
+      "q_num": 9,
+      "q": "Ramesh chooses to invest money in the stock market instead of depositing it in the Bank and earning an interest. The interest that the money would have earned for him in a bank is best described as:",
+      "options": ["(a) Trade-off", "(b) Implicit cost", "(c) Sunk cost", "(d) Opportunity cost"],
+      "answer": "d",
+      "type": "single_correct",
+      "source": "Vajiram & Ravi Prelims Test Series 2025"
+    },
+    {
+      "q_num": 10,
+      "q": "With reference to the supply of money in India, consider the following statements:\n1. The coins are issued by the Reserve Bank of India (RBI) under the RBI Act, 1934.\n2. The design, form and material of currency notes is approved by the Central Government.\n3. Two or more currency notes can never have the same serial number.\nWhich of the statements given above is/are correct?",
+      "options": ["(a) 1 and 2 only", "(b) 2 only", "(c) 2 and 3 only", "(d) 1 and 3 only"],
+      "answer": "b",
+      "type": "multi_statement",
+      "source": "Vajiram & Ravi Prelims Test Series 2025"
+    },
+    {
+      "q_num": 11,
+      "q": "Consider the following:\n1. Certificate of Deposit\n2. Treasury Bill\n3. Commercial Paper\n4. Derivative\n5. Exchange Traded Fund\nHow many of the above are included in the money market?",
+      "options": ["(a) Only two", "(b) Only three", "(c) Only four", "(d) All five"],
+      "answer": "b",
+      "type": "how_many",
+      "source": "Vajiram & Ravi Prelims Test Series 2025"
+    },
+    {
+      "q_num": 12,
+      "q": "Consider the following statements regarding the 'Minimum Reserve System' in India:\n1. It requires the Reserve Bank to maintain 40% gold and forex reserves against note issues.\n2. There is no limit for the RBI to issue currencies by keeping this minimum reserve.\n3. It was adopted by the RBI in 1991 after the Balance of Payments crisis in India.\nWhich of the statements given above is/are correct?",
+      "options": ["(a) 1 and 2 only", "(b) 2 and 3 only", "(c) 3 only", "(d) 1, 2 and 3"],
+      "answer": "a",
+      "type": "multi_statement",
+      "source": "Vajiram & Ravi Prelims Test Series 2025"
+    },
+    {
+      "q_num": 13,
+      "q": "Consider the following:\n1. Demand Deposits\n2. Cheques\n3. Currency notes\n4. Coins\nHow many of the above are legal tenders in India?",
+      "options": ["(a) Only one", "(b) Only two", "(c) Only three", "(d) All four"],
+      "answer": "b",
+      "type": "how_many",
+      "source": "Vajiram & Ravi Prelims Test Series 2025"
+    },
+    {
+      "q_num": 14,
+      "q": "Consider the following statements:\nStatement-I: The Reserve Bank of India (RBI) is called the 'lender of the last resort'.\nStatement-II: The RBI carries out lending and borrowing operations on behalf of the government.\nWhich one of the following is correct in respect of the above statements?",
+      "options": ["(a) Both Statement–I and Statement–II are correct and Statement–II explains Statement–I", "(b) Both Statement–I and Statement–II are correct but Statement–II does not explain Statement–I", "(c) Statement–I is correct but Statement–II is incorrect", "(d) Statement–I is incorrect but Statement–II is correct"],
+      "answer": "b",
+      "type": "assertion_reason",
+      "source": "Vajiram & Ravi Prelims Test Series 2025"
+    },
+    {
+      "q_num": 15,
+      "q": "Which of the following are included in calculating the Factor cost in the production of goods?\n1. Interest paid on the capital\n2. Rent of the land\n3. Wages paid to the labour\n4. Customs duty\nSelect the correct answer using the code given below:",
+      "options": ["(a) 1, 2 and 3 only", "(b) 2, 3 and 4 only", "(c) 1, 3 and 4 only", "(d) 1, 2 and 4 only"],
+      "answer": "a",
+      "type": "select_correct",
+      "source": "Vajiram & Ravi Prelims Test Series 2025"
+    },
+    {
+      "q_num": 16,
+      "q": "Consider the following statements:\n1. If the Reserve Bank of India (RBI) increases the bank rate, the money supply will decrease.\n2. The sale of the government securities by the RBI increases the money supply.\n3. An increase in the Cash Reserve Ratio by the RBI decreases the money supply.\nHow many of the above statements are correct?",
+      "options": ["(a) Only one", "(b) Only two", "(c) All three", "(d) None"],
+      "answer": "b",
+      "type": "how_many",
+      "source": "Vajiram & Ravi Prelims Test Series 2025"
+    },
+    {
+      "q_num": 17,
+      "q": "With reference to the Statutory Liquidity Ratio (SLR), consider the following statements:\n1. It is prescribed under the Banking Regulation Act, 1949.\n2. It can be maintained only in the form of liquid cash and gold.\n3. It is calculated as a percentage of all the deposits held by the bank.\nWhich of the statements given above are correct?",
+      "options": ["(a) 1 and 2 only", "(b) 2 and 3 only", "(c) 1 and 3 only", "(d) 1, 2 and 3"],
+      "answer": "c",
+      "type": "multi_statement",
+      "source": "Vajiram & Ravi Prelims Test Series 2025"
+    },
+    {
+      "q_num": 18,
+      "q": "With reference to the Marginal Standing Facility (MSF), which of the following statements is not correct?",
+      "options": ["(a) It is a short-term loan used to maintain the liquidity of banks.", "(b) Its interest rate is generally higher than the repo rate.", "(c) There is no limit on the maximum amount that can be availed under MSF.", "(d) The banks can use their Statutory Liquidity Ratio (SLR) to take loans under MSF."],
+      "answer": "c",
+      "type": "single_correct",
+      "source": "Vajiram & Ravi Prelims Test Series 2025"
+    },
+    {
+      "q_num": 19,
+      "q": "Consider the following pairs:\nMethod of Qualitative Credit Control by the RBI — Description\n1. Capital to Risk Weighted Asset Ratio (CRAR) — Availability of sufficient capital as a percentage of risk weighted assets\n2. Minimum Down Payment — Amount initially to be paid by the purchaser to buy an asset\n3. Variable Portfolio Ceiling — Controlling the maximum amount of credit flow to a particular sector\nHow many of the pairs given above are correctly matched?",
+      "options": ["(a) Only one pair", "(b) Only two pairs", "(c) All three pairs", "(d) None"],
+      "answer": "c",
+      "type": "match_pairs",
+      "source": "Vajiram & Ravi Prelims Test Series 2025"
+    },
+    {
+      "q_num": 20,
+      "q": "Consider the following:\n1. Bank's cash with the Reserve Bank of India\n2. Loans given by bank at short notice\n3. Bills and securities discounted\n4. Shareholders' money\n5. Loan sanctioned by the bank\nHow many of the above are categorised as assets of commercial banks in India?",
+      "options": ["(a) Only two", "(b) Only three", "(c) Only four", "(d) All five"],
+      "answer": "c",
+      "type": "how_many",
+      "source": "Vajiram & Ravi Prelims Test Series 2025"
+    },
+    {
+      "q_num": 21,
+      "q": "Consider the following statements:\n1. The Government of India holds at least 51% shareholding in all Public Sector Banks.\n2. All Scheduled Banks are listed under the Second Schedule of the Banking Regulation Act, 1949.\n3. Non-Scheduled Banks are ineligible to get loans from the Reserve Bank of India (RBI).\nWhich of the statements given above are correct?",
+      "options": ["(a) 1 and 2 only", "(b) 2 and 3 only", "(c) 1 and 3 only", "(d) 1, 2 and 3"],
+      "answer": "c",
+      "type": "multi_statement",
+      "source": "Vajiram & Ravi Prelims Test Series 2025"
+    },
+    {
+      "q_num": 22,
+      "q": "Consider the following:\n1. Accepting Demand Deposits\n2. Providing loans to small businesses\n3. Issuing credit cards\n4. Accepting Fixed Deposits\nHow many of the above functions are common to both Small Finance Banks (SFBs) and Payments Banks?",
+      "options": ["(a) Only one", "(b) Only two", "(c) Only three", "(d) All four"],
+      "answer": "a",
+      "type": "how_many",
+      "source": "Vajiram & Ravi Prelims Test Series 2025"
+    },
+    {
+      "q_num": 23,
+      "q": "If the repo rate is increased, which one of the following is most likely to occur?",
+      "options": ["(a) Consumer borrowing costs will decrease", "(b) Banks will have a lower cost of borrowing from the central bank", "(c) Interest rates on loans and mortgages will rise", "(d) The economy will face a sharp increase in inflation"],
+      "answer": "c",
+      "type": "single_correct",
+      "source": "Vajiram & Ravi Prelims Test Series 2025"
+    },
+    {
+      "q_num": 24,
+      "q": "Consider the following:\n1. Mutual Funds\n2. Scheduled Commercial Banks\n3. Insurance Companies\n4. Pension Funds\n5. State Industrial Development Corporations\nHow many of the above are eligible as Qualified Institutional Buyers in India?",
+      "options": ["(a) Only two", "(b) Only three", "(c) Only four", "(d) All five"],
+      "answer": "d",
+      "type": "how_many",
+      "source": "Vajiram & Ravi Prelims Test Series 2025"
+    },
+    {
+      "q_num": 25,
+      "q": "Which one of the following was set up to take over the functions of the erstwhile Agriculture Refinance and Development Corporation?",
+      "options": ["(a) National Cooperative Development Corporation (NCDC)", "(b) National Bank for Agriculture and Rural Development (NABARD)", "(c) Primary Agricultural Credit Society (PAC)", "(d) Regional Rural Bank (RRB)"],
+      "answer": "b",
+      "type": "single_correct",
+      "source": "Vajiram & Ravi Prelims Test Series 2025"
+    },
+    {
+      "q_num": 26,
+      "q": "Consider the following statements:\nStatement-I: Treasury Bills are known as zero coupon bonds.\nStatement-II: Treasury Bills do not make any interest payments until maturity.\nWhich one of the following is correct in respect of the above statements?",
+      "options": ["(a) Both Statement–I and Statement–II are correct and Statement–II explains Statement–I", "(b) Both Statement–I and Statement–II are correct, but Statement–II does not explain Statement–I", "(c) Statement–I is correct, but Statement–II is incorrect", "(d) Statement–I is incorrect, but Statement–II is correct"],
+      "answer": "a",
+      "type": "assertion_reason",
+      "source": "Vajiram & Ravi Prelims Test Series 2025"
+    },
+    {
+      "q_num": 27,
+      "q": "Consider the following:\n1. National Housing Bank (NHB)\n2. Industrial Finance Corporation of India (IFCI)\n3. Export-Import Bank of India (EXIM Bank)\n4. Insurance Regulatory and Development Authority of India (IRDAI)\nHow many of the above are refinance institutions in India?",
+      "options": ["(a) Only one", "(b) Only two", "(c) Only three", "(d) All four"],
+      "answer": "b",
+      "type": "how_many",
+      "source": "Vajiram & Ravi Prelims Test Series 2025"
+    },
+    {
+      "q_num": 28,
+      "q": "Which one of the following banks were set up based on the idea of an 'Area Approach' in order to enable the Public Sector Banks to discharge their social responsibilities?",
+      "options": ["(a) Regional Rural Bank", "(b) India Post Payments Bank", "(c) Lead Bank", "(d) District Co-operative Central Bank (DCCB)"],
+      "answer": "c",
+      "type": "single_correct",
+      "source": "Vajiram & Ravi Prelims Test Series 2025"
+    },
+    {
+      "q_num": 29,
+      "q": "Which of the following are considered as the Priority Sector Lending by banks in India?\n1. Loans to corporate farmers\n2. Export credit to service providers\n3. Housing loans\n4. Advances to Scheduled Tribes\n5. Loans for solar energy plants\nSelect the correct answer using the code given below:",
+      "options": ["(a) 1, 3 and 4 only", "(b) 1, 2 and 3 only", "(c) 2, 4 and 5 only", "(d) 1, 2, 3, 4 and 5"],
+      "answer": "d",
+      "type": "select_correct",
+      "source": "Vajiram & Ravi Prelims Test Series 2025"
+    },
+    {
+      "q_num": 30,
+      "q": "With reference to Non Banking Financial Companies (NBFCs), consider the following statements:\n1. Unlike banks, these cannot accept demand deposits.\n2. Unlike banks, these can issue cheques drawn on themselves.\n3. These do not offer the deposit insurance facility of Deposit Insurance and Credit Guarantee Corporation to their depositors.\nWhich of the statements given above are correct?",
+      "options": ["(a) 1 and 2 only", "(b) 2 and 3 only", "(c) 1 and 3 only", "(d) 1, 2 and 3"],
+      "answer": "c",
+      "type": "multi_statement",
+      "source": "Vajiram & Ravi Prelims Test Series 2025"
+    },
+    {
+      "q_num": 31,
+      "q": "The Basel Accords, a set of banking supervision regulation, are issued under:",
+      "options": ["(a) International Monetary Fund", "(b) World Bank", "(c) World Economic Forum", "(d) Bank for International Settlements"],
+      "answer": "d",
+      "type": "single_correct",
+      "source": "Vajiram & Ravi Prelims Test Series 2025"
+    },
+    {
+      "q_num": 32,
+      "q": "Consider the following statements regarding capital markets in India:\n1. Unlike preference shareholders, the equity shareholders have voting rights.\n2. Unlike equity shareholders, preference shareholders receive bonus shares in proportion to their existing holdings.\n3. Unlike preference shares, the dividend rate for equity shares is fixed.\nHow many of the above statements are correct?",
+      "options": ["(a) Only one", "(b) Only two", "(c) All three", "(d) None"],
+      "answer": "a",
+      "type": "how_many",
+      "source": "Vajiram & Ravi Prelims Test Series 2025"
+    },
+    {
+      "q_num": 33,
+      "q": "Which of the following are the features of the proposed Digital Rupee?\n1. It is a legal tender in a digital form.\n2. It has the same value as a fiat currency.\n3. It works on the principle of blockchain technology.\nSelect the correct answer using the code given below:",
+      "options": ["(a) 1 and 2 only", "(b) 2 and 3 only", "(c) 1 and 3 only", "(d) 1, 2 and 3"],
+      "answer": "a",
+      "type": "select_correct",
+      "source": "Vajiram & Ravi Prelims Test Series 2025"
+    },
+    {
+      "q_num": 34,
+      "q": "In India, the calculation of National Income is the responsibility of which one of the following entities?",
+      "options": ["(a) National Statistical Office", "(b) National Sample Survey Office", "(c) Department of Economic Affairs", "(d) Department of Revenue"],
+      "answer": "a",
+      "type": "single_correct",
+      "source": "Vajiram & Ravi Prelims Test Series 2025"
+    },
+    {
+      "q_num": 35,
+      "q": "Consider the following statements with reference to the types of trading:\n1. Forward trading is executed irrespective of the price that prevails on the day of trade.\n2. Unlike Options, both buyer and seller have to execute the agreement under Futures.\n3. In a Call Option, a seller has the choice to not execute the agreement.\nWhich of the statements given above are correct?",
+      "options": ["(a) 1 and 2 only", "(b) 2 and 3 only", "(c) 1 and 3 only", "(d) 1, 2 and 3"],
+      "answer": "a",
+      "type": "multi_statement",
+      "source": "Vajiram & Ravi Prelims Test Series 2025"
+    },
+    {
+      "q_num": 36,
+      "q": "Consider the following scenario: Mr. Sanjeev has been working as a permanent consultant to the company 'X' for a year. He has greatly contributed to its growth and development. Also, he does not hold any shares of the company 'X' at present. Which one of the following shares will the company 'X' offer to Mr. Sanjeev as recognition of his hard labour?",
+      "options": ["(a) Sweat Equity Issue", "(b) Bonus Issue", "(c) Rights Issue", "(d) Private Placement"],
+      "answer": "a",
+      "type": "single_correct",
+      "source": "Vajiram & Ravi Prelims Test Series 2025"
+    },
+    {
+      "q_num": 37,
+      "q": "Consider the following statements:\nStatement-I: Open Market Operations by the Reserve Bank of India (RBI) can be used to control inflation.\nStatement-II: Under Open Market Operations, the RBI buys and sells government securities to manage liquidity in the banking system.\nWhich one of the following is correct in respect of the above statements?",
+      "options": ["(a) Both Statement-I and Statement-II are correct and Statement-II explains Statement-I", "(b) Both Statement-I and Statement-II are correct and Statement-II does not explain Statement-I", "(c) Statement-I is correct, but Statement-II is incorrect", "(d) Statement-I is incorrect, but Statement-II is correct"],
+      "answer": "a",
+      "type": "assertion_reason",
+      "source": "Vajiram & Ravi Prelims Test Series 2025"
+    },
+    {
+      "q_num": 38,
+      "q": "Which one of the following is the most likely impact if the stock of high-powered money is increased significantly by the central bank?",
+      "options": ["(a) The money multiplier will decrease, leading to a lower money supply", "(b) The money multiplier will remain unchanged, with no effect on the money supply", "(c) The money multiplier will increase, resulting in a higher money supply", "(d) The money multiplier will fluctuate randomly, without any predictable impact"],
+      "answer": "c",
+      "type": "single_correct",
+      "source": "Vajiram & Ravi Prelims Test Series 2025"
+    },
+    {
+      "q_num": 39,
+      "q": "Which of the following steps have been taken by the RBI to promote 'internationalisation of the rupee'?\n1. Liberalisation of exchange rate\n2. Allowed foreign investors to hold 'masala bonds'\n3. Allowed foreign investors to trade in rupee-denominated derivatives\nSelect the correct answer using the code given below:",
+      "options": ["(a) 1 only", "(b) 2 and 3 only", "(c) 1 and 3 only", "(d) 1, 2 and 3"],
+      "answer": "d",
+      "type": "select_correct",
+      "source": "Vajiram & Ravi Prelims Test Series 2025"
+    },
+    {
+      "q_num": 40,
+      "q": "In the context of push and pull payments, consider the following statements:\n1. Push payments are initiated by the sender of funds, while pull payments are initiated by the recipient.\n2. In both push and pull payments, businesses control the transactions where they can withdraw money from customers without approval of individual transactions.\n3. One-time digital wallet payments involve pull payment, whereas automated payments involve push payment.\nWhich of the statements given above is/are correct?",
+      "options": ["(a) 1 only", "(b) 2 and 3 only", "(c) 1 and 3 only", "(d) 1, 2 and 3"],
+      "answer": "a",
+      "type": "multi_statement",
+      "source": "Vajiram & Ravi Prelims Test Series 2025"
+    },
+    {
+      "q_num": 41,
+      "q": "Which one of the following best describes the situation of 'liquidity trap' in an economy?",
+      "options": ["(a) An increased money supply leads to higher interest rates", "(b) An increase in the money supply does not lead to lower interest rates", "(c) An increase in consumers spending despite rising interest rates", "(d) A rise in the central bank's reserve requirements for banks to control inflation"],
+      "answer": "b",
+      "type": "single_correct",
+      "source": "Vajiram & Ravi Prelims Test Series 2025"
+    },
+    {
+      "q_num": 42,
+      "q": "Consider the following:\n1. Television\n2. Fruits\n3. Paper\n4. Refrigerator\nHow many of the above are classified as consumer durables?",
+      "options": ["(a) Only one", "(b) Only two", "(c) Only three", "(d) All four"],
+      "answer": "b",
+      "type": "how_many",
+      "source": "Vajiram & Ravi Prelims Test Series 2025"
+    },
+    {
+      "q_num": 43,
+      "q": "With reference to the Asset Finance Companies (AFC) in India, consider the following statements:\n1. They are financial institutions whose principal business is the financing of physical assets.\n2. A company should derive at least 60% of their total income from financing physical assets to qualify as AFCs.\n3. They are regulated by the Securities and Exchange Board of India (SEBI).\nHow many of the above statements are correct?",
+      "options": ["(a) Only one", "(b) Only two", "(c) All three", "(d) None"],
+      "answer": "b",
+      "type": "how_many",
+      "source": "Vajiram & Ravi Prelims Test Series 2025"
+    },
+    {
+      "q_num": 44,
+      "q": "Ankush has started a software development company which has greater development potential in the future. As the bank was skeptical about the profits he could generate from the nascent business, he was denied the loan. However, Priya, who is the owner of the food delivery app, offered a private equity funding to the company looking at its significant growth potential and potential high returns. In the scenario given above, Priya is a/an:",
+      "options": ["(a) Venture capitalist", "(b) Angel Investor", "(c) Merchant Banker", "(d) Microfinance Lender"],
+      "answer": "b",
+      "type": "single_correct",
+      "source": "Vajiram & Ravi Prelims Test Series 2025"
+    },
+    {
+      "q_num": 45,
+      "q": "Consider the following statements:\n1. Mutual funds are open to the public, while hedge funds are reserved for high-net-worth individuals and institutional investors.\n2. Hedge funds offer high liquidity, allowing investors to buy or sell shares daily at net asset value, while mutual funds have withdrawal restrictions and lock-up periods.\nWhich of the statements given above is/are correct?",
+      "options": ["(a) 1 only", "(b) 2 only", "(c) Both 1 and 2", "(d) Neither 1 nor 2"],
+      "answer": "a",
+      "type": "multi_statement",
+      "source": "Vajiram & Ravi Prelims Test Series 2025"
+    },
+    {
+      "q_num": 46,
+      "q": "Which one of the following are jointly regulated by the Department of Company Affairs (DCA) and the Reserve Bank of India (RBI)?",
+      "options": ["(a) Housing Finance Companies", "(b) Asset Reconstruction Companies", "(c) Chit Fund Companies", "(d) Nidhi Companies"],
+      "answer": "d",
+      "type": "single_correct",
+      "source": "Vajiram & Ravi Prelims Test Series 2025"
+    },
+    {
+      "q_num": 47,
+      "q": "Consider the following statements regarding the difference between core and non-core inflation:\n1. While core inflation measures the overall price changes in an economy, non-core inflation only tracks the prices of essential commodities.\n2. While non-core inflation reflects the long-term trend of inflation in the economy, core inflation focuses solely on short-term price movements.\nWhich of the statements given above is/are correct?",
+      "options": ["(a) 1 only", "(b) 2 only", "(c) Both 1 and 2", "(d) Neither 1 nor 2"],
+      "answer": "d",
+      "type": "multi_statement",
+      "source": "Vajiram & Ravi Prelims Test Series 2025"
+    },
+    {
+      "q_num": 48,
+      "q": "Which one of the following is correct during a period of inflation?",
+      "options": ["(a) Real GDP will be higher than nominal GDP", "(b) Real GDP will be equal to nominal GDP", "(c) Real GDP will be lower than nominal GDP", "(d) Real GDP and nominal GDP will both decrease simultaneously"],
+      "answer": "c",
+      "type": "single_correct",
+      "source": "Vajiram & Ravi Prelims Test Series 2025"
+    },
+    {
+      "q_num": 49,
+      "q": "Which one of the following statements best describes the difference between 'economic growth' and 'economic development'?",
+      "options": ["(a) While economic development refers to an increase in the real output of goods and services, economic growth implies progressive changes in the socio-economic structure of the country.", "(b) While economic development primarily relates to a gradual increase in consumption, economic growth relates to the growth of human capital and decrease in inequality in society.", "(c) While economic growth is measured by factors such as increase in per capita income, economic development is measured through the quality of life in a country.", "(d) While economic development brings quantitative changes in the economy, economic growth leads to qualitative changes in the economy."],
+      "answer": "c",
+      "type": "single_correct",
+      "source": "Vajiram & Ravi Prelims Test Series 2025"
+    },
+    {
+      "q_num": 50,
+      "q": "Consider the following:\n1. Establishment of State Bank of India (SBI)\n2. Nationalization of the Reserve Bank of India (RBI)\n3. Establishment of the Securities and Exchange Board of India (SEBI)\n4. First nationalisation of private banks with deposits more than Rs. 50 crores\nWhich of the following is the correct chronological order of the above events?",
+      "options": ["(a) 1-2-3-4", "(b) 2-3-1-4", "(c) 2-1-4-3", "(d) 2-1-3-4"],
+      "answer": "c",
+      "type": "how_many",
+      "source": "Vajiram & Ravi Prelims Test Series 2025"
+    }
+  ]
+}

@@ -1,2 +1,15 @@
-# Created by venv; see https://docs.python.org/3/library/venv.html
-*
+# Virtual environment folders
+bin/
+lib/
+etc/
+include/
+share/
+pyvenv.cfg
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# OS files
+.DS_Store
