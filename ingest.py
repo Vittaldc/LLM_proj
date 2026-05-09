@@ -4,7 +4,7 @@ import ollama
 import os
 
 # --- Config ---
-PDF_PATHS = ["/Users/vittaldc/economy_bot/Indian_Economy_Ramesh_Singh_7e_0.pdf", "/Users/vittaldc/economy_bot/echapter.pdf"]
+PDF_PATHS = ["/Users/vittaldc/Desktop/economy_bot/Indian_Economy_Ramesh_Singh_7e_0.pdf", "/Users/vittaldc/Desktop/economy_bot/echapter.pdf"]
 CHROMA_PATH = "./chroma_db"
 CHUNK_SIZE = 800      # characters per chunk
 CHUNK_OVERLAP = 150

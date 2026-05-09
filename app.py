@@ -1,4 +1,5 @@
 import streamlit as st
+import streamlit.components.v1 as components
 import chromadb
 import ollama
 import sqlite3
@@ -7,7 +8,7 @@ import re
 import os
 
 # ─────────────────────────────────────────────────────────────
-# CONFIG — reads best model from benchmark result if available
+# CONFIG
 # ─────────────────────────────────────────────────────────────
 CONFIG_FILE  = "./config.json"
 CHROMA_PATH  = "./chroma_db"
@@ -43,7 +44,7 @@ def init_db():
 
 
 # ─────────────────────────────────────────────────────────────
-# CHROMADB — cached so it loads once per session
+# CHROMADB
 # ─────────────────────────────────────────────────────────────
 @st.cache_resource
 def get_chroma_collection():
@@ -68,12 +69,7 @@ def retrieve_context(query, n=8):
 # QUESTION TYPE DETECTION
 # ─────────────────────────────────────────────────────────────
 def detect_question_type(question):
-    """
-    Returns 'factual' for one-line questions (year, name, full-form etc.)
-    Returns 'explanation' for concept / analysis questions.
-    """
     q = question.lower().strip()
-
     one_line_triggers = [
         "when was", "in which year", "who is", "who was",
         "what year", "what is the full form", "what does",
@@ -90,113 +86,53 @@ def detect_question_type(question):
         "what are the causes", "critically analyse",
         "analyse", "evaluate", "justify", "illustrate",
     ]
-
     for t in one_line_triggers:
-        if t in q:
-            return "factual"
+        if t in q: return "factual"
     for t in explain_triggers:
-        if t in q:
-            return "explanation"
-
-    return "explanation"   # safe default
+        if t in q: return "explanation"
+    return "explanation"
 
 
 # ─────────────────────────────────────────────────────────────
-# SCORING — two separate strategies
+# SCORING
 # ─────────────────────────────────────────────────────────────
 def score_factual(question, answer):
-    """
-    For one-line / factual questions.
-    Rewards brevity, penalises padding.
-    """
     score  = 0
     length = len(answer)
-
-    # Length reward — short and direct is best
-    if 20 < length < 150:    score += 40   # perfect
-    elif length < 250:        score += 25   # acceptable
-    elif length > 500:        score -= 20   # penalise padding
-
-    # Key terms from question appear in answer
-    q_words   = set(question.lower().split())
-    stopwords = {"what","is","the","a","an","of","in","when",
-                 "who","which","how","many","was","were","are"}
-    key_terms = q_words - stopwords
-    matches   = sum(1 for t in key_terms if t in answer.lower())
-    score    += min(matches * 10, 30)
-
-    # Contains a year or specific number (good for factual)
-    if re.search(r'\b\d{4}\b', answer):   score += 20   # year
-    elif re.search(r'\b\d+\b', answer):   score += 10   # any number
-
-    # No filler preamble
-    filler = ["certainly", "of course", "great question",
-              "sure", "absolutely", "definitely", "i'd be happy"]
-    if not any(f in answer.lower() for f in filler):
-        score += 10
-
+    if 20 < length < 150:    score += 40
+    elif length < 250:        score += 25
+    elif length > 500:        score -= 20
+    stopwords = {"what","is","the","a","an","of","in","when","who","which","how","many","was","were","are"}
+    key_terms = set(question.lower().split()) - stopwords
+    score    += min(sum(1 for t in key_terms if t in answer.lower()) * 10, 30)
+    if re.search(r'\b\d{4}\b', answer):   score += 20
+    elif re.search(r'\b\d+\b', answer):   score += 10
+    filler = ["certainly","of course","great question","sure","absolutely","definitely"]
+    if not any(f in answer.lower() for f in filler): score += 10
     return max(0, min(score, 100))
 
 
 def score_explanation(question, answer):
-    """
-    For explanation / analysis questions.
-    Rewards detail, structure, examples, domain terms.
-    """
     score  = 0
     length = len(answer)
-
-    # Length
     if length > 800:    score += 25
     elif length > 400:  score += 15
     elif length > 200:  score += 8
     elif length < 100:  score -= 10
-
-    # Structure
     if "\n" in answer:            score += 10
     if answer.count("\n") > 3:    score += 5
-
-    # Key terms from question
-    q_words   = set(question.lower().split())
-    stopwords = {"what","is","the","a","an","of","in","and",
-                 "to","how","why","does","are","explain","define",
-                 "tell","me","describe"}
-    key_terms = q_words - stopwords
-    matches   = sum(1 for t in key_terms if t in answer.lower())
-    score    += min(matches * 5, 20)
-
-    # Examples / data
-    example_indicators = [
-        "for example", "for instance", "such as", "e.g",
-        "%", "crore", "lakh", "billion", "million", "rs.", "₹",
-    ]
-    if any(ind in answer.lower() for ind in example_indicators):
-        score += 15
-
-    # Economics domain terms
-    domain_terms = [
-        "rbi", "gdp", "fiscal", "monetary", "inflation",
-        "deficit", "surplus", "policy", "india", "economy",
-        "growth", "therefore", "however", "whereas", "according",
-    ]
-    domain_count = sum(1 for d in domain_terms if d in answer.lower())
-    score       += min(domain_count * 2, 15)
-
-    # Repetition penalty
-    words        = answer.lower().split()
-    unique_ratio = len(set(words)) / max(len(words), 1)
-    if unique_ratio < 0.4:
-        score -= 10
-
+    stopwords = {"what","is","the","a","an","of","in","and","to","how","why","does","are","explain","define","tell","me","describe"}
+    key_terms = set(question.lower().split()) - stopwords
+    score    += min(sum(1 for t in key_terms if t in answer.lower()) * 5, 20)
+    if any(ind in answer.lower() for ind in ["for example","e.g","%","crore","lakh","rs.","₹"]): score += 15
+    score    += min(sum(1 for d in ["rbi","gdp","fiscal","monetary","inflation","deficit","surplus","policy","india","economy"] if d in answer.lower()) * 2, 15)
+    words = answer.lower().split()
+    if len(set(words)) / max(len(words), 1) < 0.4: score -= 10
     return max(0, min(score, 100))
 
 
 def score_response(question, answer):
-    """Entry point — detects question type then scores accordingly."""
-    q_type = detect_question_type(question)
-    if q_type == "factual":
-        return score_factual(question, answer)
-    return score_explanation(question, answer)
+    return score_factual(question, answer) if detect_question_type(question) == "factual" else score_explanation(question, answer)
 
 
 # ─────────────────────────────────────────────────────────────
@@ -212,12 +148,10 @@ CRITICAL — match your answer length to the question type:
 - Explanation questions (explain, describe, discuss, analyse, compare):
   Give a detailed structured answer with examples and data.
 
-Additional rules:
+Rules:
 - Answer conversationally and remember chat history
 - Mention source (Ramesh Singh or Economic Survey) when relevant
-- Never pad short answers with unnecessary context
-- Never give one-line answers to explanation questions
-- Keep a friendly, teacher-like tone"""
+- Never pad short answers. Never give one-line answers to explanation questions."""
 
     messages = [{"role": "system", "content": system}]
     for msg in history[-12:]:
@@ -230,15 +164,21 @@ Additional rules:
 
 
 # ─────────────────────────────────────────────────────────────
-# STREAM A SINGLE MODEL
+# STREAM MODEL
 # ─────────────────────────────────────────────────────────────
 def stream_model(model, messages, placeholder):
     full = ""
-    stream = ollama.chat(model=model, messages=messages, stream=True)
-    for chunk in stream:
-        token  = chunk["message"]["content"]
-        full  += token
-        placeholder.markdown(full + "▌")
+    try:
+        stream = ollama.chat(
+            model=model, messages=messages, stream=True,
+            options={"num_predict": 512, "num_ctx": 2048, "temperature": 0.7, "num_thread": 8}
+        )
+        for chunk in stream:
+            full += chunk["message"]["content"]
+            placeholder.markdown(full + "▌")
+    except Exception:
+        if not full:
+            full = "⚠️ Response timed out. Try again or switch to single model mode."
     placeholder.markdown(full)
     return full
 
@@ -246,53 +186,192 @@ def stream_model(model, messages, placeholder):
 # ─────────────────────────────────────────────────────────────
 # MCQ GENERATION
 # ─────────────────────────────────────────────────────────────
+# def generate_mcqs(topic="Indian economy"):
+#     context = retrieve_context(topic, n=12)
+#     system  = """MCQ creator for Indian Economy (UPSC). Generate exactly 18 MCQs.
+# Return ONLY a JSON array. No preamble, no markdown backticks.
+# Each item: {"q":"...","options":["A)...","B)...","C)...","D)..."],"answer":"A","justification":"..."}"""
+#     response = ollama.chat(
+#         model=DEFAULT_MODEL,
+#         messages=[
+#             {"role": "system", "content": system},
+#             {"role": "user", "content": f"Context:\n{context}\n\nGenerate 18 MCQs as JSON array."}
+#         ],
+#         options={"num_predict": 3000, "num_ctx": 3072, "temperature": 0.7}
+#     )
+#     raw   = re.sub(r"```json|```", "", response["message"]["content"].strip()).strip()
+#     match = re.search(r'\[.*\]', raw, re.DOTALL)
+#     if match:
+#         try:    return json.loads(match.group())
+#         except: st.error("Could not parse MCQs."); return []
+#     return []
+
 def generate_mcqs(topic="Indian economy"):
-    context = retrieve_context(topic, n=12)
-    system  = """You are an expert MCQ creator for Indian Economy (UPSC / competitive exams).
+    context = retrieve_context(topic, n=10)
 
-Generate exactly 18 high quality MCQs from the provided context.
-Rules:
-- Questions must be factual and based ONLY on the provided context
-- Each question must have 4 options (A, B, C, D)
-- Options must be plausible — avoid obviously wrong answers
-- Vary difficulty: mix easy, medium and hard questions
-- Cover different topics from the context
+    # Load style examples from Vajiram & Ravi paper
+    style_block = ""
+    if os.path.exists("mcq_style.json"):
+        with open("mcq_style.json", encoding="utf-8") as f:
+            data = json.load(f)
+        all_mcqs = data.get("mcqs", [])
+        if all_mcqs:
+            import random
+            samples = random.sample(all_mcqs, min(6, len(all_mcqs)))
+            style_block = "\n\nSTYLE REFERENCE — Match this exact exam format:\n\n"
+            for i, ex in enumerate(samples, 1):
+                style_block += f"Example {i} [{ex.get('type','general')}]:\n"
+                style_block += f"Q: {ex['q']}\n"
+                for opt in ex.get("options", []):
+                    style_block += f"  {opt}\n"
+                style_block += "\n"
 
-Return a JSON array ONLY. No preamble, no explanation, no markdown backticks.
-Each item must have exactly these fields:
-{
-  "q": "question text",
-  "options": ["A) option1", "B) option2", "C) option3", "D) option4"],
-  "answer": "A",
-  "justification": "2-3 sentence explanation of why this answer is correct"
-}"""
-    response = ollama.chat(
-        model=DEFAULT_MODEL,
-        messages=[
-            {"role": "system", "content": system},
-            {"role": "user",   "content": f"Context:\n{context}\n\nGenerate exactly 18 MCQs as a JSON array."}
-        ]
+    system = (
+        "You are an MCQ creator for Indian Economy (UPSC Prelims).\n"
+        + style_block
+        + "\nGenerate exactly 18 MCQs from the book context in the EXACT style above.\n"
+        "Use formats like:\n"
+        "- 'Consider the following statements: 1... 2... Which is/are correct?'\n"
+        "- 'Statement-I: ... Statement-II: ... Which is correct?'\n"
+        "- 'Consider the following pairs: ... How many are correctly matched?'\n"
+        "- 'How many of the above are...'\n\n"
+        "Return ONLY a JSON array. No preamble, no markdown backticks.\n"
+        'Each item: {"q":"...","options":["(a)...","(b)...","(c)...","(d)..."],"answer":"a","justification":"..."}'
     )
-    raw   = response["message"]["content"].strip()
-    raw   = re.sub(r"```json|```", "", raw).strip()
-    match = re.search(r'\[.*\]', raw, re.DOTALL)
-    if match:
-        try:
+
+    try:
+        resp = ollama.chat(
+            model=DEFAULT_MODEL,
+            messages=[
+                {"role": "system", "content": system},
+                {"role": "user",   "content": f"Book context:\n{context}\n\nGenerate 18 MCQs as a JSON array only."}
+            ],
+            options={"num_predict": 3000, "num_ctx": 3072, "temperature": 0.75}
+        )
+        raw   = re.sub(r"```json|```", "", resp["message"]["content"].strip()).strip()
+        match = re.search(r'\[.*\]', raw, re.DOTALL)
+        if match:
             return json.loads(match.group())
-        except json.JSONDecodeError:
-            st.error("Could not parse MCQs. Please try generating again.")
+        else:
+            st.error("MCQ generation failed — model did not return valid JSON. Try again.")
             return []
-    return []
+    except Exception as e:
+        st.error(f"MCQ generation error: {e}")
+        return []
 
 
 # ─────────────────────────────────────────────────────────────
-# STREAMLIT UI
+# PAGE CONFIG
 # ─────────────────────────────────────────────────────────────
 st.set_page_config(
     page_title="Indian Economy Bot",
     page_icon="🇮🇳",
-    layout="wide"
+    layout="wide",
+    initial_sidebar_state="expanded"
 )
+
+# ─────────────────────────────────────────────────────────────
+# INJECT JS via components.html — this runs in parent frame
+# This is the ONLY reliable way to run JS in Streamlit
+# ─────────────────────────────────────────────────────────────
+components.html("""
+<script>
+(function() {
+    // Walk up from this iframe to find the Streamlit parent document
+    function getParentDoc() {
+        try { return window.parent.document; }
+        catch(e) { return null; }
+    }
+
+    function pin() {
+        const doc = getParentDoc();
+        if (!doc) return;
+
+        // Try both selector names Streamlit uses across versions
+        const el = doc.querySelector('[data-testid="stBottom"]')
+                || doc.querySelector('[data-testid="stChatInputContainer"]');
+
+        if (!el) { setTimeout(pin, 300); return; }
+
+        // Already pinned
+        if (el.getAttribute('data-pinned') === 'true') return;
+
+        // Apply fixed positioning directly on the element
+        el.style.cssText = [
+            'position: fixed',
+            'bottom: 0',
+            'left: 0',
+            'right: 0',
+            'width: 100%',
+            'z-index: 999999',
+            'background-color: #0e1117',
+            'border-top: 1px solid #333',
+            'padding: 10px 2rem 14px',
+            'box-sizing: border-box'
+        ].join(' !important; ') + ' !important';
+
+        el.setAttribute('data-pinned', 'true');
+
+        // Add bottom padding to main content so it doesn't hide behind bar
+        const main = doc.querySelector('.main .block-container')
+                  || doc.querySelector('section.main > div');
+        if (main) {
+            main.style.paddingBottom = '100px';
+        }
+
+        // Style the textarea
+        const ta = el.querySelector('textarea');
+        if (ta) {
+            ta.style.cssText = [
+                'border-radius: 12px',
+                'border: 1.5px solid #444',
+                'background-color: #1e1e2e',
+                'color: #f0f0f0',
+                'font-size: 0.95rem',
+                'padding: 12px 16px',
+                'resize: none'
+            ].join(' !important; ') + ' !important';
+        }
+    }
+
+    // Run immediately and keep retrying
+    pin();
+    setInterval(pin, 500);
+
+    // Also watch for DOM changes (Streamlit re-renders)
+    const doc = getParentDoc();
+    if (doc) {
+        new MutationObserver(pin).observe(doc.body, {
+            childList: true, subtree: true
+        });
+    }
+})();
+</script>
+""", height=0)
+
+# ─────────────────────────────────────────────────────────────
+# BOTTOM PADDING via st.markdown (belt + suspenders)
+# ─────────────────────────────────────────────────────────────
+st.markdown("""
+<style>
+.main .block-container { padding-bottom: 100px !important; }
+section.main > div     { padding-bottom: 100px !important; }
+[data-testid="stChatInput"] textarea {
+    border-radius: 12px !important;
+    border: 1.5px solid #444 !important;
+    background-color: #1e1e2e !important;
+    color: #f0f0f0 !important;
+    font-size: 0.95rem !important;
+    padding: 12px 16px !important;
+    resize: none !important;
+}
+[data-testid="stChatInput"] textarea:focus {
+    border-color: #4f46e5 !important;
+    box-shadow: 0 0 0 3px rgba(79,70,229,0.18) !important;
+    outline: none !important;
+}
+</style>
+""", unsafe_allow_html=True)
 
 conn = init_db()
 
@@ -336,7 +415,6 @@ with tab1:
     st.subheader("Chat with your Economy Books")
     st.caption("Factual questions get short answers · Explanation questions get detailed answers · Best model wins")
 
-    # Initialise chat history
     if "chat_history" not in st.session_state:
         st.session_state.chat_history = []
         st.session_state.chat_history.append({
@@ -352,18 +430,14 @@ with tab1:
             )
         })
 
-    # Render existing chat history
     for msg in st.session_state.chat_history:
         with st.chat_message(msg["role"]):
             st.markdown(msg["content"])
 
-    # Chat input
     if prompt := st.chat_input("Ask anything about Indian Economy..."):
 
-        # Detect question type upfront and show badge
         q_type = detect_question_type(prompt)
 
-        # Show user message
         st.session_state.chat_history.append({"role": "user", "content": prompt})
         with st.chat_message("user"):
             st.markdown(prompt)
@@ -372,18 +446,15 @@ with tab1:
             else:
                 st.caption("📖 Detected: explanation question → expecting detailed answer")
 
-        # Retrieve context once — shared by both models
         with st.spinner("Retrieving relevant content from books..."):
             context = retrieve_context(prompt)
 
         history_before = st.session_state.chat_history[:-1]
         messages       = build_messages(history_before, prompt, context)
-
         responses = {}
         scores    = {}
 
         if show_both:
-            # ── Run both models ──────────────────────────────
             for model in MODELS:
                 with st.chat_message("assistant"):
                     st.caption(f"🤖 **{MODEL_LABELS[model]}** is answering...")
@@ -391,39 +462,31 @@ with tab1:
                     response    = stream_model(model, messages, placeholder)
                     responses[model] = response
                     scores[model]    = score_response(prompt, response)
-
-                    # Show score with question type context
-                    score_label = (
+                    st.caption(
                         f"Score: `{scores[model]}/100`  "
                         f"({'brevity rewarded' if q_type == 'factual' else 'detail rewarded'})"
                     )
-                    st.caption(score_label)
 
-            # ── Pick winner ──────────────────────────────────
-            winner        = max(scores, key=scores.get)
-            loser         = [m for m in MODELS if m != winner][0]
-            winner_label  = MODEL_LABELS[winner]
-            loser_label   = MODEL_LABELS[loser]
-            winner_resp   = responses[winner]
+            winner       = max(scores, key=scores.get)
+            loser        = [m for m in MODELS if m != winner][0]
+            winner_label = MODEL_LABELS[winner]
+            winner_resp  = responses[winner]
 
             with st.chat_message("assistant"):
                 st.success(
                     f"🏆 **Best answer: {winner_label}** "
-                    f"(scored {scores[winner]}/100 vs "
-                    f"{scores[loser]}/100 for {loser_label})"
+                    f"(scored {scores[winner]}/100 vs {scores[loser]}/100 for {MODEL_LABELS[loser]})"
                 )
                 st.markdown(winner_resp)
                 with st.expander("📚 View source chunks retrieved from books"):
                     st.text(context)
-
         else:
-            # ── Single model mode ────────────────────────────
             with st.chat_message("assistant"):
                 st.caption(f"🤖 **{MODEL_LABELS[DEFAULT_MODEL]}** is answering...")
-                placeholder    = st.empty()
-                winner_resp    = stream_model(DEFAULT_MODEL, messages, placeholder)
-                single_score   = score_response(prompt, winner_resp)
-                winner_label   = MODEL_LABELS[DEFAULT_MODEL]
+                placeholder  = st.empty()
+                winner_resp  = stream_model(DEFAULT_MODEL, messages, placeholder)
+                single_score = score_response(prompt, winner_resp)
+                winner_label = MODEL_LABELS[DEFAULT_MODEL]
                 st.caption(
                     f"Score: `{single_score}/100`  "
                     f"({'brevity rewarded' if q_type == 'factual' else 'detail rewarded'})"
@@ -431,9 +494,8 @@ with tab1:
                 with st.expander("📚 View source chunks retrieved from books"):
                     st.text(context)
 
-        # Save to chat history
         st.session_state.chat_history.append({
-            "role":    "assistant",
+            "role": "assistant",
             "content": f"*(Best answer from {winner_label})*\n\n{winner_resp}"
         })
 
@@ -457,13 +519,13 @@ with tab2:
 
     if generate_btn:
         topic = topic_input.strip() if topic_input.strip() else "Indian economy concepts"
-        with st.spinner(f"Generating 18 questions on '{topic}'... (1-2 minutes)"):
+        with st.spinner(f"Generating 18 questions on '{topic}'..."):
             mcqs = generate_mcqs(topic)
         if mcqs:
-            st.session_state.mcqs        = mcqs
-            st.session_state.answers     = {}
-            st.session_state.submitted   = False
-            st.session_state.quiz_topic  = topic
+            st.session_state.mcqs       = mcqs
+            st.session_state.answers    = {}
+            st.session_state.submitted  = False
+            st.session_state.quiz_topic = topic
             st.success(f"✅ {len(mcqs)} questions generated on '{topic}'!")
         else:
             st.error("Failed to generate MCQs. Please try again.")
@@ -476,14 +538,11 @@ with tab2:
         for i, q in enumerate(mcqs):
             st.markdown(f"**Q{i+1}. {q['q']}**")
             choice = st.radio(
-                f"q{i}",
-                q["options"],
-                key=f"q_{i}",
-                index=None,
-                label_visibility="collapsed"
+                f"q{i}", q["options"],
+                key=f"q_{i}", index=None, label_visibility="collapsed"
             )
             if choice:
-                st.session_state.answers[i] = choice[0]   # store A/B/C/D
+                st.session_state.answers[i] = choice[0]
             st.markdown("")
 
         st.markdown("---")
@@ -497,10 +556,9 @@ with tab2:
                 if st.session_state.answers.get(i, "") == q["answer"]
             )
             st.session_state.score = score
-            topic = st.session_state.get("quiz_topic", "general")
             conn.execute(
                 "INSERT INTO scores (session, score, total) VALUES (?, ?, ?)",
-                (topic, score, len(mcqs))
+                (st.session_state.get("quiz_topic", "general"), score, len(mcqs))
             )
             conn.commit()
 
@@ -508,7 +566,6 @@ with tab2:
             score = st.session_state.score
             total = len(mcqs)
             pct   = round(score / total * 100)
-
             if pct >= 80:
                 st.success(f"### 🏆 Score: {score} / {total} ({pct}%) — Excellent!")
             elif pct >= 60:
@@ -524,10 +581,7 @@ with tab2:
                 if user_ans == correct:
                     st.success(f"✅ Q{i+1}: Your answer **{user_ans}** is correct!")
                 else:
-                    st.error(
-                        f"❌ Q{i+1}: You answered **{user_ans}** — "
-                        f"Correct answer is **{correct}**"
-                    )
+                    st.error(f"❌ Q{i+1}: You answered **{user_ans}** — Correct answer is **{correct}**")
                 st.info(f"**Justification:** {q['justification']}")
                 st.markdown("")
 
@@ -538,8 +592,7 @@ with tab2:
 with tab3:
     st.subheader("📊 Your Quiz History")
     rows = conn.execute(
-        "SELECT session, score, total, timestamp "
-        "FROM scores ORDER BY timestamp DESC LIMIT 30"
+        "SELECT session, score, total, timestamp FROM scores ORDER BY timestamp DESC LIMIT 30"
     ).fetchall()
 
     if rows:
@@ -556,8 +609,6 @@ with tab3:
         for r in rows:
             pct = round(r[1]/r[2]*100)
             bar = "🟩" * (pct//10) + "⬜" * (10 - pct//10)
-            st.markdown(
-                f"{bar} **{pct}%** — {r[1]}/{r[2]} — `{r[0]}` — *{r[3]}*"
-            )
+            st.markdown(f"{bar} **{pct}%** — {r[1]}/{r[2]} — `{r[0]}` — *{r[3]}*")
     else:
         st.info("No quiz attempts yet. Go to the MCQ Quiz tab to start!")
